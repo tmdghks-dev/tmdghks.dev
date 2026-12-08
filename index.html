@@ -608,8 +608,8 @@
       desc: "Take a screenshot and GarimShot finds Korean personal information — resident registration numbers, phone numbers, bank accounts, cards, addresses and faces — and masks it. Text and face recognition run on-device with Apple Vision, so images never leave the Mac, and every result is re-read to check that nothing leaks.",
       points: ["Detects 13 kinds of personal info, correcting common OCR mix-ups", "On-device Vision OCR; long scrolling captures read in overlapping slices", "Irreversible mosaic with random noise, verified by re-reading the output"] },
     sleepliner: { name: "Sleepliner", short: "Tear your boarding pass to take off; a captain's announcement wakes you up.",
-      desc: "An iOS sleep log that turns each night into a flight. Tear the boarding pass and the flight takes off with a cabin announcement; in the morning the destination's landing announcement rings as an AlarmKit alarm. Apple Watch sleep stages and overnight snoring are gathered into 7- and 30-day reports. Preparing for release.",
-      points: ["AlarmKit captain-announcement alarm · lock screen widgets and takeoff button", "Reads Apple Watch sleep stages via HealthKit · on-device snoring log", "SwiftData + CloudKit sync · Sign in with Apple"] },
+      desc: "An iOS sleep log that turns each night into a flight. Tear the boarding pass and the flight takes off with a cabin announcement; in the morning the destination's landing announcement rings as an AlarmKit alarm. Apple Watch sleep stages and overnight snoring are gathered into 7- and 30-day reports. Out now on the App Store, free.",
+      points: ["AlarmKit captain-announcement alarm · lock screen widgets and takeoff button", "Reads Apple Watch sleep stages via HealthKit · on-device snoring log", "No account; data stays on device with SwiftData · on the App Store"] },
     chzzk: { name: "Chzzk Clone", short: "Go live from a phone with chat and donations attached.",
       desc: "A live streaming service: start a broadcast from a phone camera with real-time chat and donation payments. Runs 24/7 on an OCI server with Kubernetes autoscaling verified from 2 to 5 pods.",
       points: ["Real-time chat and broadcasting over WebSocket", "Donations with Toss Payments", "Kubernetes HPA 2→5 pods, verified with k6 load tests"] },
@@ -953,9 +953,9 @@ const PROJECTS = window.PROJECTS = [
       <span class="badge-g">${I("shield-check")} 9곳을 가렸어요</span></div>` },
   { id: "sleepliner", c: "var(--a1)", idx: "04 / IOS APP", name: "Sleepliner",
     short: "탑승권을 찢으면 이륙하고, 아침엔 기장 방송이 깨워 주는 아이폰 수면 앱.",
-    desc: "잠드는 밤을 비행으로 바꾼 iOS 수면 기록 앱입니다. 탑승권을 찢으면 이륙 방송과 함께 비행이 시작되고, 아침엔 목적지의 착륙 방송이 AlarmKit 알람으로 울립니다. 애플워치 수면 단계와 밤새 코골이 기록을 모아 7일·30일 리포트로 보여 주며, 지금은 출시를 준비하고 있습니다.",
-    points: ["AlarmKit 기장 방송 알람 · 잠금화면 위젯과 이륙 버튼", "HealthKit 워치 수면 단계 읽기 · 온디바이스 코골이 기록", "SwiftData + CloudKit 기록 동기화 · Apple로 로그인"],
-    tags: ["Swift", "SwiftUI", "AlarmKit", "HealthKit", "WidgetKit", "CloudKit"], dl: "/sleepliner/", dlText: "Coming soon →",
+    desc: "잠드는 밤을 비행으로 바꾼 iOS 수면 기록 앱입니다. 탑승권을 찢으면 이륙 방송과 함께 비행이 시작되고, 아침엔 목적지의 착륙 방송이 AlarmKit 알람으로 울립니다. 애플워치 수면 단계와 밤새 코골이 기록을 모아 7일·30일 리포트로 보여 주며, App Store에 무료로 출시했습니다.",
+    points: ["AlarmKit 기장 방송 알람 · 잠금화면 위젯과 이륙 버튼", "HealthKit 워치 수면 단계 읽기 · 온디바이스 코골이 기록", "계정 없이 SwiftData로 기기 안에만 저장 · App Store 출시"],
+    tags: ["Swift", "SwiftUI", "AlarmKit", "HealthKit", "WidgetKit", "SwiftData"], dl: "/sleepliner/", live: "https://apps.apple.com/app/id6838421849", liveText: "App Store ↗", dlText: "Details →",
     visual: `<div class="visual v-sleep"><img src="/sleepliner/assets/tear.jpg" alt="탑승권 찢기 화면" loading="lazy"><img src="/sleepliner/assets/inflight.jpg" alt="비행 중 화면" loading="lazy"><img src="/sleepliner/assets/arrival.jpg" alt="도착 화면" loading="lazy"></div>` },
   { id: "chzzk", c: "var(--a2)", idx: "05 / LIVE STREAMING", name: "치지직 클론",
     short: "휴대폰으로 방송을 켜면 채팅·후원이 붙는 라이브 스트리밍 서비스.",
@@ -1074,7 +1074,7 @@ wrapCards.innerHTML = PROJECTS.map((p, i) => `
     <div class="shade"></div>
     <div class="cap">
       <div><h3>${p.name}</h3><span class="chip">${p.award || p.tags.slice(0, 3).join(" · ")}</span></div>
-      <div class="links">${p.live ? `<a href="${p.live}" target="_blank" rel="noopener">Live ↗</a>` : ""}${p.dl ? `<a href="${p.dl}">${p.dlText || "Download ↓"}</a>` : ""}${p.git ? `<a href="${p.git}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}</div>
+      <div class="links">${p.live ? `<a href="${p.live}" target="_blank" rel="noopener">${p.liveText || "Live ↗"}</a>` : ""}${p.dl ? `<a href="${p.dl}">${p.dlText || "Download ↓"}</a>` : ""}${p.git ? `<a href="${p.git}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}</div>
     </div>
   </article>`).join("");
 
@@ -1124,7 +1124,7 @@ wrapCards.addEventListener("click", (e) => {
   dbox.innerHTML = `<p class="lbl">${p.award || p.idx}</p><h3>${p.name}</h3><p>${p.desc}</p>
     <ul>${p.points.map((x) => `<li>${x}</li>`).join("")}</ul>
     <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
-    <div class="row">${p.live ? `<a class="pill hot" href="${p.live}" target="_blank" rel="noopener">Live demo</a>` : ""}${p.dl ? `<a class="pill dark" href="${p.dl}">${p.dlText ? "Details" : "Download"}</a>` : ""}${p.git ? `<a class="pill light" href="${p.git}" target="_blank" rel="noopener">GitHub</a>` : ""}<button class="pill light" data-close>Close</button></div>`;
+    <div class="row">${p.live ? `<a class="pill hot" href="${p.live}" target="_blank" rel="noopener">${p.liveText ? p.liveText.replace(" ↗", "") : "Live demo"}</a>` : ""}${p.dl ? `<a class="pill dark" href="${p.dl}">${p.dlText ? "Details" : "Download"}</a>` : ""}${p.git ? `<a class="pill light" href="${p.git}" target="_blank" rel="noopener">GitHub</a>` : ""}<button class="pill light" data-close>Close</button></div>`;
   detail.hidden = false;
   dbox.querySelector("[data-close]").focus();
 });
