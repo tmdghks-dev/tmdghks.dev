@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>앱 받기 · tmdghks.dev</title>
-<meta name="description" content="승환이 직접 만든 앱 모음: DeskMode, 가림샷, 치지직 클론">
+<meta name="description" content="승환이 직접 만든 앱 모음: DeskMode, 가림샷, Sleepliner, 치지직 클론">
 <script src="/site.js?v=11231649"></script>
 <meta name="theme-color" content="#0c0a09">
 <link rel="icon" href="/favicon.svg">
@@ -79,6 +79,9 @@ const APPS = [
   { name: "가림샷", badge: "BETA", icon: "/garimshot/assets/icon.png", href: "/garimshot/",
     bg: "radial-gradient(80% 90% at 30% 10%, #e07a4f 0%, #9a3b1f 50%, #2a0f06 100%)", glow: "#ffb38a",
     desc: "캡처하면 주민번호·전화번호·계좌·얼굴 같은 개인정보를 찾아 저절로 가려 주는 맥 앱.", platforms: ["mac"] },
+  { name: "Sleepliner", badge: "SOON", icon: "/sleepliner/assets/icon.png", href: "/sleepliner/",
+    bg: "radial-gradient(80% 90% at 70% 10%, #4a5a9a 0%, #1f2a55 50%, #0a0e22 100%)", glow: "#a9b8ff",
+    go: "Soon", desc: "탑승권을 찢으면 이륙하고, 아침엔 기장 방송이 깨워 주는 아이폰 수면 기록 앱. 출시 준비 중.", platforms: ["ios"] },
   { name: "치지직 클론", play: true, href: "/download/",
     bg: "radial-gradient(70% 80% at 80% 90%, #ff5a1f 0%, #8a1d08 40%, #120806 85%)", glow: "#ff5a1f",
     desc: "휴대폰 카메라로 방송을 켜고, 채팅과 후원이 붙는 라이브를 PC와 휴대폰에서 봐요.", platforms: ["win", "mac", "android"] },
@@ -101,7 +104,7 @@ function render() {
       <div class="bottom">
         <div><h3>${a.name}</h3><p>${a.desc}</p>
           <div class="plats">${a.platforms.map((p) => `<span class="${p === mine ? "mine" : ""}">${NAMES[p]}</span>`).join("")}</div></div>
-        <span class="go">Get</span>
+        <span class="go">${a.go || "Get"}</span>
       </div>
     </a>`).join("") : `<p class="empty">이 기기용 앱은 아직 없어요.</p>`;
 }

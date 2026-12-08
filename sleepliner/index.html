@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleepliner · 잠드는 밤을 비행으로</title>
+<meta name="description" content="탑승권을 찢으면 이륙하고, 아침엔 기장 방송이 깨워 주는 아이폰 수면 기록 앱 Sleepliner. 출시 준비 중.">
+<meta property="og:title" content="Sleepliner · 잠드는 밤을 비행으로">
+<meta property="og:description" content="탑승권을 찢으면 이륙, 아침엔 기장 방송 알람. 아이폰 수면 기록 앱, 출시 준비 중.">
+<meta property="og:image" content="https://tmdghks.dev/sleepliner/assets/home.jpg">
+<script src="/site.js?v=11231649"></script>
+<meta name="theme-color" content="#0c0a09">
+<link rel="icon" href="/sleepliner/assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/site.css?v=11231649">
+<style>
+  .appid { display: inline-flex; align-items: center; gap: 12px; }
+  .appid img { width: 38px; height: 38px; border-radius: 9px; }
+  .kinds { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .kinds span { padding: 7px 11px; border-radius: 8px; font: 500 13px var(--kr); background: rgba(244,239,232,.1); backdrop-filter: blur(8px); letter-spacing: -.02em; }
+
+  /* 아이폰 화면: 실제 앱 캡처 */
+  .ph { display: block; width: 100%; border-radius: 13% / 6%; border: 6px solid #1b1a19; background: #000; box-shadow: 0 40px 70px -30px rgba(0,0,0,.85); }
+  .duo { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 520px; margin-left: auto; }
+  .duo .ph:last-child { transform: translateY(44px); }
+  .night { --bg: radial-gradient(80% 90% at 70% 10%, #4a5a9a 0%, #1f2a55 50%, #0a0e22 100%); --glow: #a9b8ff; padding: 48px 4%; }
+  .night .rowp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 900px; margin: 0 auto; }
+  .night figure { margin: 0; }
+  .night figcaption { margin-top: 12px; text-align: center; font: 500 13.5px var(--kr); color: rgba(244,239,232,.78); letter-spacing: -.02em; }
+  @media (max-width: 760px) { .night .rowp { grid-template-columns: 1fr 1fr; } .duo { margin: 30px auto 40px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="flow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <nav><div class="wrap">
+    <a class="logo" href="/"><span class="mk">&gt;_</span>tmdghks.dev</a>
+    <div class="nav-links"><a href="/#work">Work</a><a href="/apps/" aria-current="page">Apps</a><a href="/#about">About</a></div>
+    <a class="nav-cta" href="/#contact">Contact ➜</a>
+  </div></nav>
+  <div class="wrap head">
+    <div>
+      <p class="crumb"><a href="/apps/">Apps</a> / Sleepliner</p>
+      <div class="appid"><img src="/sleepliner/assets/icon.png" alt=""><p class="lbl">Sleepliner · iPhone app</p><span class="badge">SOON</span></div>
+      <h1>오늘 밤은,<br><em>잠으로 떠나는 비행.</em></h1>
+      <p class="lead">잘 시간이 되면 탑승권을 찢고 이륙해요. 자는 동안 비행기는 목적지로 날아가고, 아침엔 기장 방송이 알람으로 깨워 줘요. 매일 밤 잠든 시간이 비행 기록으로 쌓여요.</p>
+      <div class="kinds"><span>기장 방송 알람</span><span>애플워치 수면 단계</span><span>코골이 기록</span><span>탑승권 지갑</span><span>수면 리포트</span></div>
+      <div class="cta">
+        <a class="pill hot" href="mailto:contact@tmdghks.dev?subject=Sleepliner%20%EC%B6%9C%EC%8B%9C%20%EC%86%8C%EC%8B%9D">출시 소식 받기</a>
+        <a class="pill glass" href="#flow">어떻게 쓰나요</a>
+      </div>
+      <p class="note">iPhone · iOS 26.1 이상 · 지금은 출시 준비 중이에요</p>
+    </div>
+    <div class="duo">
+      <img class="ph" src="/sleepliner/assets/home.jpg" alt="Sleepliner 홈: 오늘 밤 비행 카드">
+      <img class="ph" src="/sleepliner/assets/inflight.jpg" alt="비행 중 화면: 지도 위 항로와 남은 시간">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sec" id="flow">
+    <div class="sec-head"><div><p class="lbl">Tonight</p><h2>탑승하고, 자고,<br>도착하기<sup>*</sup></h2></div>
+      <p class="sub">잠드는 일을 하루의 작은 여행으로 바꿨어요. 하는 일은 탑승권을 찢는 것뿐이에요.</p></div>
+    <div class="stage night"><div class="mood"></div>
+      <div class="rowp">
+        <figure><img class="ph" src="/sleepliner/assets/tear.jpg" alt="탑승권 찢기 화면" loading="lazy"><figcaption>점선을 따라 탑승권을 찢으면 이륙</figcaption></figure>
+        <figure><img class="ph" src="/sleepliner/assets/inflight.jpg" alt="비행 중 화면" loading="lazy"><figcaption>자는 동안 목적지로 비행</figcaption></figure>
+        <figure><img class="ph" src="/sleepliner/assets/arrival.jpg" alt="도착 화면과 수면 점수" loading="lazy"><figcaption>아침엔 도착 화면과 지난밤 기록</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><div><p class="lbl">Features</p><h2>비행처럼 쌓이는<br>수면 기록<sup>*</sup></h2></div>
+      <p class="sub">재미로 시작해서, 매일 같은 시간에 자는 습관까지 이어지게 만들었어요.</p></div>
+    <div class="feats">
+      <div class="feat"><span class="icon"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></svg></span><b>기장 방송 알람</b><p>아침엔 그날 목적지의 착륙 방송이 알람 소리로 울려요. 차임과 기내 스피커 느낌까지 넣었어요.</p></div>
+      <div class="feat"><span class="icon"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><b>가까운 공항에서 출발</b><p>지금 위치에서 가장 가까운 공항(전 세계 50여 곳)에서 떠나요. 좌석도 직접 골라요.</p></div>
+      <div class="feat"><span class="icon"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg></span><b>애플워치 수면 단계</b><p>워치를 차고 자면 깊은 잠과 렘 수면을 건강 앱에서 읽어 와요. 읽기만 하고 쓰지 않아요.</p></div>
+      <div class="feat"><span class="icon"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><b>밤새 소리 듣기</b><p>화면을 끈 뒤에도 코골이를 기록해요. 소리 분석은 아이폰 안에서만 해요.</p></div>
+      <div class="feat"><span class="icon"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><b>탑승권 지갑</b><p>회원 카드, 지난 탑승권, 다녀온 도시의 여권 도장을 한곳에 모아요.</p></div>
+      <div class="feat"><span class="icon"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><b>7일 · 30일 리포트</b><p>비행시간, 평균 잠든 시각과 깬 시각, 정시 출발 연속 기록, 수면 단계와 코골이 추이를 봐요.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><div><p class="lbl">Wallet · Report</p><h2>모일수록 보이는<br>내 잠 습관<sup>*</sup></h2></div>
+      <p class="sub">기록은 Apple로 로그인한 내 iCloud에만 저장돼요. 홈 화면과 잠금화면 위젯, 잠금화면 이륙 버튼도 있어요.</p></div>
+    <div class="stage night"><div class="mood"></div>
+      <div class="rowp">
+        <figure><img class="ph" src="/sleepliner/assets/wallet.jpg" alt="탑승권 지갑 화면" loading="lazy"><figcaption>회원 카드와 지난 탑승권</figcaption></figure>
+        <figure><img class="ph" src="/sleepliner/assets/report.jpg" alt="수면 리포트 화면" loading="lazy"><figcaption>주간 · 월간 수면 리포트</figcaption></figure>
+        <figure><img class="ph" src="/sleepliner/assets/home.jpg" alt="홈 화면" loading="lazy"><figcaption>오늘 밤 비행 카드</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><div><p class="lbl">FAQ</p><h2>자주 묻는 질문</h2></div></div>
+    <div class="faq">
+      <details><summary>언제 받을 수 있나요?</summary><p>지금은 테스트하면서 App Store 출시를 준비하고 있어요. 출시 소식을 받고 싶으면 위의 버튼으로 메일을 보내 주세요.</p></details>
+      <details><summary>애플워치가 꼭 있어야 하나요?</summary><p>아니요. 워치가 없어도 탑승권을 찢은 시각부터 알람에 깬 시각까지 비행 기록이 남아요. 워치가 있으면 깊은 잠과 렘 같은 수면 단계가 더해져요.</p></details>
+      <details><summary>녹음한 소리가 어디로 가나요?</summary><p>코골이 분석은 아이폰 안에서 해요. 수면 기록은 Apple로 로그인한 내 iCloud 개인 저장소에만 남아요.</p></details>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="flow" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="lbl" style="color:rgba(244,239,232,.6)">Feedback</p>
+    <h2 style="margin-top:14px">어떤 비행이면 좋을까요</h2>
+    <p>가 보고 싶은 도시, 있었으면 하는 기능, 무엇이든 좋아요. 출시 전에 받은 의견부터 반영할게요.</p>
+    <div class="cta">
+      <a class="pill light" href="mailto:contact@tmdghks.dev?subject=Sleepliner%20%ED%94%BC%EB%93%9C%EB%B0%B1">의견 보내기</a>
+      <a class="pill glass" href="/apps/">다른 앱 보기</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap row"><span>© 2026 승환 · tmdghks.dev</span><span><a href="/#work">Work</a><a href="/apps/">Apps</a><a href="mailto:contact@tmdghks.dev">contact@tmdghks.dev</a></span></div>
+  <div class="wordmark" aria-hidden="true">tmdghks<b>.</b>dev</div>
+</footer>
+</body>
+</html>
