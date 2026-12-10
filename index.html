@@ -159,6 +159,13 @@
   .card .links a { padding: 7px 10px; border-radius: 6px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .03em;
     background: rgba(245,240,233,.14); backdrop-filter: blur(8px); transition: background .15s; }
   .card .links a:hover { background: rgba(245,240,233,.3); }
+  /* 카드 안에서는 뒤 흐림(backdrop-filter)을 쓰지 않는다: 움직이고 기울어지는 카드 안에서 크롬이 이 칸들을 빈 칸으로 그리는 문제. 대신 배경을 진하게 */
+  .card *, .card *::before, .card *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .card .chip, .card .live span { background: rgba(10,10,10,.78); }
+  .card .links a { background: rgba(30,27,24,.62); } .card .links a:hover { background: rgba(60,55,50,.75); }
+  .card .chat div { background: rgba(8,9,14,.85); }
+  .card .v-desk .modes span, .card .v-garim .badge-g { background: rgba(7,8,12,.82); }
+  .card .quiz { background: rgba(20,22,30,.9); }
   .deck-count { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font: 400 12px var(--mono); color: var(--muted); letter-spacing: .04em; }
 
   /* ── 카드 재질: 사진처럼 보이게 하는 결(나무·코듀로이·빛 줄무늬·모션 블러) ── */
