@@ -209,6 +209,10 @@
   @media (max-width: 760px) { .card .float { font-size: 12px; padding: 7px 10px 7px 8px; } .card .float.a { left: 4%; top: 13%; } .card .float.b { right: 4%; bottom: 20%; } }
   @media (prefers-reduced-motion: reduce) { .card .float { animation: none; } }
   .card .float { transition: opacity .3s; } .card.back .float { opacity: 0; }
+  /* GPU 메모리 아끼기: 안 보이는 카드와 뒤 카드 속 내용은 그리지 않는다 (넘치면 크롬이 타일을 버려 지직거림) */
+  .card.gone { visibility: hidden; }
+  .card.far .stage, .card.far .mood, .card.far .spill, .card.far .flare, .card.far .float, .card.far .bigword, .card.far .cap { visibility: hidden; }
+  .card.gone *, .card.far * { animation-play-state: paused !important; }
 
   /* 스크롤에 따라 움직이는 배경 + 뒤에서 은은하게 숨 쉬는 무드등 */
   .card .mat { transform: translateY(calc(var(--par, 0) * 70px)) scale(1.18); transition: none; }
@@ -1106,6 +1110,8 @@ function deckFx() {
   cards.forEach((el, i) => {
     const d = i - p;                                     // 0 = 맨 앞, 1 = 바로 뒤 …
     el.classList.toggle("back", d > 0.35);
+    el.classList.toggle("far", d > 0.95);                // 위 띠만 보이는 뒤 카드: 속 내용은 그리지 않는다
+    el.classList.toggle("gone", d < -1.05 || d > 4.6);   // 화면 밖으로 빠졌거나 완전히 투명한 카드
     el.style.setProperty("--par", Math.max(-1.5, Math.min(1.5, d)).toFixed(3));
     if (d < 0) {                                         // 앞 카드: 아래로 빠진다
       el.style.transform = `translateY(${-d * drop}px)`;
